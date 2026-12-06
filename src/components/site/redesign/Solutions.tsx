@@ -268,6 +268,13 @@ export class Solutions extends Component<{
                 }
               </p>
             </div>
+            <a className="solution-feature" href={sitePath("/3d-konfigurator")}>
+              <img
+                src={sitePath("/work/koverta/realizacia-pergola-sibenik.webp")}
+                alt="Realizácia pergoly Koverta v Šibeniku"
+              />
+              <span>Pergola Koverta · Pozrieť konfigurátor ↗</span>
+            </a>
           </section>
           <section
             style={cssStyle(

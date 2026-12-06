@@ -211,42 +211,45 @@ export function InquiryDemo() {
           a kontaktom na zákazníka.
         </p>
       </header>
-      <div className={s.previewControls}>
-        <button
-          type="button"
-          className={s.expandControl}
-          data-email-toggle
-          aria-expanded={expanded}
-          aria-controls="mail-customer-details mail-business-details"
-          onClick={() => setExpanded((value) => !value)}
-        >
-          {expanded ? "Skryť podrobné parametre" : "Zobraziť podrobné parametre"}
-          <ChevronDown size={16} aria-hidden="true" />
-        </button>
-      </div>
-      <div className={s.comparison} ref={revealMailPair}>
-        {[false, true].map((business) => (
-          <div key={String(business)} data-mail-scene>
-            <h3 className={s.comparisonLabel}>
-              {business ? "E-mail pre firmu" : "Potvrdenie pre zákazníka"}
-            </h3>
-            <MailWindow
-              business={business}
-              subject={
-                business
-                  ? "Nový dopyt – pergola Soltec – Martin Kováč"
-                  : "Potvrdenie prijatia dopytu – Koverta"
-              }
-            >
-              <EmailBody business={business} expanded={expanded} />
-            </MailWindow>
-          </div>
-        ))}
-      </div>
-      <p className={s.caption}>
-        Ilustračné e-maily s fiktívnymi kontaktnými údajmi a orientačnou cenou. Skutočnú podobu
-        prispôsobujeme konkrétnej firme.
-      </p>
+      <details className={s.samples}>
+        <summary>Pozrieť ukážky e-mailov</summary>
+        <div className={s.previewControls}>
+          <button
+            type="button"
+            className={s.expandControl}
+            data-email-toggle
+            aria-expanded={expanded}
+            aria-controls="mail-customer-details mail-business-details"
+            onClick={() => setExpanded((value) => !value)}
+          >
+            {expanded ? "Skryť podrobné parametre" : "Zobraziť podrobné parametre"}
+            <ChevronDown size={16} aria-hidden="true" />
+          </button>
+        </div>
+        <div className={s.comparison} ref={revealMailPair}>
+          {[false, true].map((business) => (
+            <div key={String(business)} data-mail-scene>
+              <h3 className={s.comparisonLabel}>
+                {business ? "E-mail pre firmu" : "Potvrdenie pre zákazníka"}
+              </h3>
+              <MailWindow
+                business={business}
+                subject={
+                  business
+                    ? "Nový dopyt – pergola Soltec – Martin Kováč"
+                    : "Potvrdenie prijatia dopytu – Koverta"
+                }
+              >
+                <EmailBody business={business} expanded={expanded} />
+              </MailWindow>
+            </div>
+          ))}
+        </div>
+        <p className={s.caption}>
+          Ilustračné e-maily s fiktívnymi kontaktnými údajmi a orientačnou cenou. Skutočnú podobu
+          prispôsobujeme konkrétnej firme.
+        </p>
+      </details>
     </section>
   );
 }

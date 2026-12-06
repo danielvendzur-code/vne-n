@@ -1,148 +1,112 @@
-import { useEffect, useRef, type CSSProperties } from "react";
-import styles from "./StudioHome.module.css";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Play, X } from "lucide-react";
+import { sitePath } from "./redesign/utils";
+import s from "./ConfiguratorHero.module.css";
 
-import fit from "./StudioHero.module.css";
-const BASE = import.meta.env.BASE_URL;
-
-const heroProjects = [
-  {
-    slug: "derat-chat",
-    name: "DERAT",
-    href: "https://derat.sk/",
-    image: `${BASE}work/live/derat-chat.webp`,
-    alt: "Web DERAT s otvoreným chatbotom",
-  },
-  {
-    slug: "mojplot-chat",
-    name: "Môj Plot",
-    href: "https://mojplot.sk/",
-    image: `${BASE}work/live/mojplot-chat.webp`,
-    alt: "Web Môj Plot s pôvodným chatbotom",
-  },
-  {
-    slug: "koverta-chat",
-    name: "Koverta",
-    href: "https://koverta.sk/",
-    image: `${BASE}work/live/koverta-chat.webp`,
-    alt: "Web Koverta s otvoreným poradcom",
-  },
-] as const;
+const Demo = lazy(() =>
+  import("./redesign/PergolaDemo").then(({ PergolaDemo }) => ({ default: PergolaDemo })),
+);
 
 export function StudioHero() {
-  const heroRef = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [mode, setMode] = useState<"demo" | "film" | null>(null);
+  const poster = sitePath("/work/solutions/pergola-fixed-camera-poster.webp");
+  const [motion, setMotion] = useState(false);
   useEffect(() => {
-    let second = 0;
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() =>
-        heroRef.current?.setAttribute("data-headline-ready", "true"),
-      );
-    });
-    return () => {
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
-    };
+    const preference = matchMedia("(prefers-reduced-motion: no-preference)");
+    const sync = () => setMotion(preference.matches);
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
   }, []);
-  useEffect(() => {
-    const resize = () => {
-      const hero = heroRef.current;
-      if (!hero) return;
-      const top = hero.getBoundingClientRect().top + window.scrollY;
-      hero.style.setProperty("--hero-header-height", `${Math.max(0, top)}px`);
-    };
-    const frame = requestAnimationFrame(resize);
-    const header = document.querySelector(".redesign-header");
-    const observer = new ResizeObserver(resize);
-    if (header) observer.observe(header);
-    window.addEventListener("resize", resize);
-    resize();
-    return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
+  function open(mode: "demo" | "film") {
+    setMode(mode);
+    dialog.current?.showModal();
+  }
   return (
-    <div className={styles.home}>
-      <section
-        ref={heroRef}
-        id="top"
-        className={`${styles.hero} ${fit.hero}`}
-        aria-labelledby="hybrid-hero-title"
-        data-nav-tone="dark"
-        data-viewport-hero
-      >
-        <div className={`${styles.heroStage} ${fit.stage}`}>
-          <h1 id="hybrid-hero-title" aria-label="Chatboty a konfigurátory na mieru pre váš web.">
-            {["Chatboty a", "konfigurátory", "na mieru."].map((line, lineIndex) => (
-              <span
-                className={fit.headlineLine}
-                key={line}
-                aria-hidden="true"
-                data-accent={lineIndex > 0}
-              >
-                {Array.from(line).map((letter, index) => (
-                  <span
-                    key={index}
-                    className={fit.headlineGlyph}
-                    style={
-                      {
-                        "--letter-delay": `${160 + ([0, 10, 23][lineIndex] + index) * 52}ms`,
-                      } as CSSProperties
-                    }
-                  >
-                    {letter === " " ? "\u00a0" : letter}
-                  </span>
-                ))}
-              </span>
-            ))}
+    <section id="top" className={s.hero} aria-labelledby="config-title">
+      <div className={s.layout}>
+        <div className={s.copy}>
+          <h1 id="config-title">
+            Konfigurátory <em>na mieru.</em>
           </h1>
-          <div
-            className={`${styles.collage} ${fit.collage}`}
-            aria-label="Vybrané projekty a ukážky nástrojov"
-          >
-            {heroProjects.map((project, index) => (
-              <a
-                key={project.slug}
-                className={`${styles.heroCase} ${fit.case}`}
-                href={project.href}
-                aria-label={`Otvoriť realizáciu ${project.name}`}
-                target="_blank"
-                rel="noreferrer"
-                style={{ "--case": index } as CSSProperties}
-              >
-                <img
-                  src={project.image}
-                  srcSet={`${BASE}work/live/${project.slug}-640.webp 640w, ${BASE}work/live/${project.slug}-1000.webp 1000w, ${project.image} 1600w`}
-                  sizes="(max-width: 767px) 74vw, (max-width: 1100px) 40vw, 38vw"
-                  alt={project.alt}
-                  width={project.slug === "mojplot-chat" ? 2200 : 1600}
-                  height={project.slug === "mojplot-chat" ? 1480 : 1000}
-                  loading="eager"
-                  decoding="async"
-                  fetchPriority={index === 0 ? "high" : "auto"}
-                />
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className={`${styles.heroBottom} ${fit.bottom}`}>
           <p>
-            Chatbot odpovie. Kalkulačka spočíta cenu. Konfigurátor vyskladá produkt. Váš web pomôže
-            zákazníkovi urobiť ďalší krok.
+            Ukážte zákazníkom svoj produkt v 3D. Vyberú si rozmery, farbu aj doplnky a vám príde
+            dopyt s ich zostavou.
           </p>
-          <button
-            type="button"
-            className="mc-btn mc-btn--on-dark"
-            onClick={() =>
-              window.dispatchEvent(
-                new CustomEvent("site-assistant:open", { detail: { entry: "builder" } }),
-              )
-            }
-          >
-            Vyskladať riešenie <span aria-hidden="true">→</span>
+          <button type="button" className="mc-btn mc-btn--on-dark" onClick={() => open("demo")}>
+            Vyskúšať konfigurátor <ArrowUpRight size={19} />
           </button>
         </div>
-      </section>
-    </div>
+        <figure className={s.figure}>
+          <button
+            className={s.frame}
+            type="button"
+            onClick={() => open("film")}
+            aria-label="Prehrať 12-sekundovú ukážku pergoly Koverta"
+          >
+            <img
+              src={poster}
+              width="960"
+              height="720"
+              alt="Bioklimatická pergola Koverta s otočnými strešnými lamelami"
+              fetchPriority="high"
+            />
+            {motion && (
+              <video
+                className={s.preview}
+                muted
+                autoPlay
+                playsInline
+                preload="none"
+                aria-hidden="true"
+                src={sitePath("/work/solutions/pergola-zip-preview.mp4")}
+              />
+            )}
+            <span>
+              <Play size={15} fill="currentColor" /> Play reel · 0:12
+            </span>
+          </button>
+          <figcaption>
+            <strong>Koverta</strong> Bioklimatická pergola
+          </figcaption>
+        </figure>
+      </div>
+      <dialog
+        ref={dialog}
+        className={s.dialog}
+        onClose={() => setMode(null)}
+        aria-label={mode === "film" ? "Video pergoly Koverta" : "Vyskúšajte pergolu Koverta"}
+      >
+        <div className={s.bar}>
+          <strong>Pergola Koverta</strong>
+          <button aria-label="Zavrieť ukážku" onClick={() => dialog.current?.close()}>
+            <X />
+          </button>
+        </div>
+        {mode === "film" && (
+          <video
+            controls
+            autoPlay
+            playsInline
+            poster={poster}
+            src={sitePath("/work/solutions/pergola-film.mp4")}
+          />
+        )}
+        {mode === "demo" && (
+          <Suspense fallback={<p>Načítavam konfigurátor…</p>}>
+            <Demo compact />
+          </Suspense>
+        )}
+        <a
+          className={s.external}
+          href="https://koverta.sk/pages/konfigurator"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Celý konfigurátor na Koverta.sk ↗
+        </a>
+      </dialog>
+    </section>
   );
 }

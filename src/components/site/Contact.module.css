@@ -10,7 +10,7 @@
   margin: auto;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
-  column-gap: 88px;
+  column-gap: clamp(32px, 5vw, 72px);
   align-items: start;
 }
 .aside {
@@ -22,7 +22,7 @@
   grid-row: 1;
   padding: 32px;
   background: var(--mc-paper);
-  border: 1px solid var(--mc-page);
+  border: 1px solid var(--mc-line);
   border-radius: 12px;
   box-shadow: 0 16px 48px #12372d06;
 }
@@ -57,8 +57,8 @@
   display: grid;
   gap: 10px;
   padding: 24px 0;
-  border-top: 1px solid var(--mc-page);
-  border-bottom: 1px solid var(--mc-page);
+  border-top: 1px solid var(--mc-line);
+  border-bottom: 1px solid var(--mc-line);
 }
 .direct .label {
   margin-bottom: 6px;
@@ -129,7 +129,7 @@
   width: 100%;
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid var(--mc-page);
+  border: 1px solid var(--mc-line);
   border-radius: 6px;
   background: var(--mc-page);
   color: var(--mc-ink);
@@ -178,7 +178,7 @@
 }
 .fallback {
   padding: 16px;
-  border: 1px solid var(--mc-page);
+  border: 1px solid var(--mc-line);
   border-radius: 6px;
   background: var(--mc-page);
   font-size: 14px;

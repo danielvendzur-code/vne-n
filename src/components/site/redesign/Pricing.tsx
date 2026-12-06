@@ -90,7 +90,7 @@ export class Pricing extends Component<{
           <div style={cssStyle(`position:sticky;top:0;z-index:50`)}></div>
           <section
             style={cssStyle(
-              `max-width:1280px;margin:0 auto;padding:64px 32px 48px;box-sizing:border-box`,
+              `max-width:1280px;margin:0 auto;padding:40px 32px 36px;box-sizing:border-box`,
             )}
           >
             <div
@@ -103,7 +103,7 @@ export class Pricing extends Component<{
             </div>
             <div
               style={cssStyle(
-                `display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px 56px;align-items:end;padding-top:48px`,
+                `display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 48px;align-items:end;padding-top:28px`,
               )}
             >
               <h1
@@ -120,9 +120,7 @@ export class Pricing extends Component<{
                   `margin:0;font-size:18px;line-height:1.5;color:var(--mc-muted);text-wrap:pretty`,
                 )}
               >
-                {
-                  "Každý nástroj môže fungovať samostatne. Ak dáva zmysel kombinácia, spojíme ich do jedného riešenia."
-                }
+                {"Vytvorenie nástroja platíte jednorazovo. Technickú prevádzku účtujeme mesačne."}
               </p>
             </div>
           </section>
@@ -133,7 +131,7 @@ export class Pricing extends Component<{
           >
             <div
               style={cssStyle(
-                `background:var(--mc-paper);border:1px solid rgba(14,21,18,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px`,
+                `background:var(--mc-paper);border-top:3px solid var(--mc-brand);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:20px`,
               )}
             >
               <div
@@ -157,7 +155,7 @@ export class Pricing extends Component<{
             </div>
             <div
               style={cssStyle(
-                `background:var(--mc-paper);border:1px solid rgba(14,21,18,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px`,
+                `background:var(--mc-paper);border-top:3px solid var(--mc-brand);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:20px`,
               )}
             >
               <div
@@ -330,7 +328,7 @@ export class Pricing extends Component<{
               <Fragment key={index}>
                 <div
                   style={cssStyle(
-                    `background:var(--mc-paper);border:1px solid rgba(14,21,18,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px`,
+                    `background:var(--mc-paper);border-top:3px solid var(--mc-brand);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px`,
                   )}
                 >
                   <div
