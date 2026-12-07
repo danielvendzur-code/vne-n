@@ -7,11 +7,27 @@ const Demo = lazy(() =>
   import("./redesign/PergolaDemo").then(({ PergolaDemo }) => ({ default: PergolaDemo })),
 );
 
+const shelterViews = [
+  {
+    title: "Celý prístrešok",
+    detail: "Oceľový prístrešok pre auto v konfigurátore Koverta.",
+    zoom: 1,
+  },
+  { title: "Konštrukcia", detail: "Pozrite si detail strechy a nosných stĺpov.", zoom: 1.45 },
+  {
+    title: "Vlastné rozmery",
+    detail: "V živej ukážke si nastavíte šírku a hĺbku prístrešku.",
+    zoom: 1,
+  },
+];
+
 export function StudioHero() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [mode, setMode] = useState<"demo" | "film" | null>(null);
+  const [mode, setMode] = useState<"demo" | "film" | "tour" | null>(null);
+  const [step, setStep] = useState(0);
   const poster = sitePath("/work/solutions/pergola-fixed-camera-poster.webp");
-  function open(mode: "demo" | "film") {
+  function open(mode: "demo" | "film" | "tour") {
+    setStep(0);
     setMode(mode);
     dialog.current?.showModal();
   }
@@ -21,6 +37,7 @@ export function StudioHero() {
         <div className={s.copy}>
           <h1 id="config-title">
             Konfigurátory <br />
+            a chatboty <br />
             na mieru.
           </h1>
           <p>
@@ -57,6 +74,9 @@ export function StudioHero() {
             </span>
             Play reel · 0:12
           </button>
+          <button className={s.play} type="button" onClick={() => open("tour")}>
+            Prehliadka prístrešku <ArrowUpRight size={15} />
+          </button>
           <a href={sitePath("/3d-konfigurator")}>
             Koverta / Bioklimatická pergola <ArrowUpRight size={15} />
           </a>
@@ -66,14 +86,53 @@ export function StudioHero() {
         ref={dialog}
         className={s.dialog}
         onClose={() => setMode(null)}
-        aria-label={mode === "film" ? "Video pergoly Koverta" : "Vyskúšajte pergolu Koverta"}
+        aria-label={
+          mode === "tour"
+            ? "Prehliadka prístrešku"
+            : mode === "film"
+              ? "Video pergoly Koverta"
+              : "Vyskúšajte pergolu Koverta"
+        }
       >
         <div className={s.bar}>
-          <strong>Pergola Koverta</strong>
+          <strong>{mode === "tour" ? "Oceľový prístrešok Koverta" : "Pergola Koverta"}</strong>
           <button aria-label="Zavrieť ukážku" onClick={() => dialog.current?.close()}>
             <X />
           </button>
         </div>
+        {mode === "tour" && (
+          <div className={s.tour}>
+            <div className={s.frame}>
+              <img
+                src={sitePath("/work/koverta/konfigurator-pristresok.webp")}
+                alt="Oceľový prístrešok pre auto v konfigurátore Koverta"
+                style={{ transform: `scale(${shelterViews[step].zoom})` }}
+              />
+            </div>
+            <div aria-live="polite">
+              <h2>
+                {step + 1} / 3 · {shelterViews[step].title}
+              </h2>
+              <p>{shelterViews[step].detail}</p>
+            </div>
+            <nav aria-label="Kroky prehliadky">
+              <button disabled={step === 0} onClick={() => setStep(step - 1)}>
+                Späť
+              </button>
+              {step < 2 ? (
+                <button onClick={() => setStep(step + 1)}>Ďalej →</button>
+              ) : (
+                <a
+                  href="https://danielvendzur-code.github.io/koverta-web/konfigurator/?page=koverta"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Otvoriť tento model ↗
+                </a>
+              )}
+            </nav>
+          </div>
+        )}
         {mode === "film" && (
           <video
             controls
