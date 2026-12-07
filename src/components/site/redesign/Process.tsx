@@ -1,3 +1,4 @@
+import { TimelineRail } from "./TimelineRail";
 import { revealElement } from "./reveal-element";
 import React, { Component, Fragment } from "react";
 import { cssStyle, sitePath } from "./utils";
@@ -145,6 +146,7 @@ export class Process extends Component<{
               className="process-steps"
               style={cssStyle(`display:flex;flex-direction:column;gap:12px;grid-column:span 1`)}
             >
+              <TimelineRail />
               {steps.map((s, index) => (
                 <Fragment key={index}>
                   <div

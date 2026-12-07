@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { sitePath } from "./redesign/utils";
 import s from "./ConfiguratorHero.module.css";
@@ -11,25 +11,6 @@ export function StudioHero() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [mode, setMode] = useState<"demo" | "film" | null>(null);
   const poster = sitePath("/work/solutions/pergola-fixed-camera-poster.webp");
-  const [frame, setFrame] = useState(0);
-  const touched = useRef(false);
-  useEffect(() => {
-    const preference = matchMedia("(prefers-reduced-motion: reduce)");
-    let timer = 0;
-    const stop = () => window.clearInterval(timer);
-    if (!preference.matches) {
-      let next = 0;
-      timer = window.setInterval(() => {
-        if (preference.matches || touched.current || next === 15) return stop();
-        setFrame(++next);
-      }, 135);
-    }
-    preference.addEventListener("change", stop);
-    return () => {
-      stop();
-      preference.removeEventListener("change", stop);
-    };
-  }, []);
   function open(mode: "demo" | "film") {
     setMode(mode);
     dialog.current?.showModal();
@@ -38,62 +19,51 @@ export function StudioHero() {
     <section id="top" className={s.hero} aria-labelledby="config-title">
       <div className={s.layout}>
         <div className={s.copy}>
-          <div className={s.words}>
-            <h1 id="config-title">
-              <span>Konfigurátory</span> <em>na mieru.</em>
-            </h1>
-            <p>
-              Váš produkt v 3D. Zákazník si zvolí rozmery, farbu aj doplnky. Vám príde presná
-              zostava na nacenenie.
-            </p>
+          <h1 id="config-title">
+            Konfigurátory <em>na mieru.</em>
+          </h1>
+          <p>
+            Nechajte zákazníka vyskladať si váš produkt v 3D. Vám príde dopyt s rozmermi, farbou a
+            vybranými doplnkami.
+          </p>
+          <div className={s.actions}>
             <button type="button" className="mc-btn mc-btn--on-dark" onClick={() => open("demo")}>
               Vyskúšať konfigurátor <ArrowUpRight size={19} />
             </button>
+            <a href="#postup">Ako to prebieha ↓</a>
           </div>
         </div>
         <figure className={s.figure}>
+          <button
+            type="button"
+            className={s.cover}
+            onClick={() => open("demo")}
+            aria-label="Otvoriť konfigurátor pergoly Koverta"
+          >
+            <img
+              className={s.back}
+              src={sitePath("/work/koverta/konfigurator-carport.webp")}
+              alt=""
+              width="900"
+              height="510"
+            />
+            <img
+              className={s.front}
+              src={sitePath("/work/koverta/konfigurator-pergola.webp")}
+              alt="Konfigurácia pergoly s bočnou roletou a sedením pod lamelovou strechou"
+              width="900"
+              height="600"
+              fetchPriority="high"
+            />
+          </button>
           <figcaption>
-            <strong>Koverta</strong>
-            <span>Bioklimatická pergola</span>
-          </figcaption>
-          <div
-            className={s.model}
-            role="img"
-            aria-label="Model pergoly Koverta s nastaviteľnou bočnou roletou"
-            style={{
-              backgroundImage: `url("${sitePath("/work/solutions/pergola-roleta.webp")}")`,
-              backgroundPosition: `${((frame % 4) * 100) / 3}% ${Math.floor(frame / 4) * 25}%`,
-            }}
-          />
-          <div className={s.controls}>
-            <label>
-              Bočná roleta
-              <input
-                type="range"
-                min="0"
-                max="15"
-                value={frame}
-                aria-valuetext={
-                  frame === 0 ? "Otvorená" : frame === 15 ? "Spustená" : "Čiastočne spustená"
-                }
-                onPointerDown={() => {
-                  touched.current = true;
-                }}
-                onChange={(event) => {
-                  touched.current = true;
-                  setFrame(Number(event.target.value));
-                }}
-              />
-            </label>
-            <button
-              type="button"
-              className={s.play}
-              onClick={() => open("film")}
-              aria-label="Prehrať 12-sekundovú ukážku pergoly Koverta"
-            >
-              <Play size={15} fill="currentColor" /> Play reel · 0:12
+            <strong>
+              Koverta <span> / 3D konfigurátor</span>
+            </strong>
+            <button className={s.play} type="button" onClick={() => open("film")}>
+              <Play size={14} fill="currentColor" /> Play reel · 0:12
             </button>
-          </div>
+          </figcaption>
         </figure>
       </div>
       <dialog

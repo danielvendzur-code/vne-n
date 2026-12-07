@@ -11,7 +11,10 @@ export function TimelineRail({ journey = false }: { journey?: boolean }) {
     const draw = () => {
       frame = 0;
       const rect = steps.getBoundingClientRect();
-      const progress = (innerHeight * 0.75 - rect.top) / (rect.height + innerHeight * 0.25);
+      const horizontal = journey && window.matchMedia("(min-width:701px)").matches;
+      const progress = horizontal
+        ? (innerHeight * 0.85 - rect.top) / (rect.height + innerHeight * 0.2)
+        : (innerHeight * 0.52 - rect.top) / rect.height;
       element.style.setProperty("--progress", String(Math.max(0, Math.min(1, progress))));
     };
     const update = () => {
@@ -28,7 +31,7 @@ export function TimelineRail({ journey = false }: { journey?: boolean }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [journey]);
   return (
     <span
       ref={rail}
