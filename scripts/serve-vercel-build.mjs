@@ -7,6 +7,7 @@ const root = resolve(process.argv[2], ".vercel/output");
 const handler = (await import(pathToFileURL(resolve(root, "functions/__server.func/index.mjs"))))
   .default;
 const types = {
+  ".html": "text/html; charset=utf-8",
   ".js": "text/javascript",
   ".mjs": "text/javascript",
   ".css": "text/css",

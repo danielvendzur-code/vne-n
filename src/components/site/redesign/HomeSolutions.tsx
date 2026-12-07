@@ -225,7 +225,19 @@ export function HomeSolutions() {
                 <p>{copy}</p>
               </div>
               <div className={s.preview} data-solution-preview>
-                {kind === "3d" ? <PergolaVideo /> : <RealPreview kind={kind} />}
+                {kind === "3d" ? (
+                  <>
+                    <PergolaVideo />
+                    <img
+                      className={s.installation}
+                      src={sitePath("/work/koverta/realizacia-pergola-sibenik.webp")}
+                      loading="lazy"
+                      alt="Hotová pergola Koverta v Šibeniku"
+                    />
+                  </>
+                ) : (
+                  <RealPreview kind={kind} />
+                )}
               </div>
               <span className={s.openLabel}>
                 {kind === "3d" ? "Vyskúšať na Koverta" : "Pozrieť možnosti"}

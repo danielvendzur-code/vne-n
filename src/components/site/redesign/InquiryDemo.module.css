@@ -415,3 +415,6 @@
   .expandControl svg, .details, .detailsInner { transition: none; }
   .comparison [data-mail-scene] { animation: none; }
 }
+
+.samples summary {width:fit-content;cursor:pointer;color:var(--mc-brand);font-weight:600;padding:12px 0;text-decoration:underline;text-underline-offset:4px}
+.samples[open] summary {margin-bottom:20px}

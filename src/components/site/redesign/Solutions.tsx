@@ -232,42 +232,26 @@ export class Solutions extends Component<{
           )}
         >
           <div style={cssStyle(`position:sticky;top:0;z-index:50`)}></div>
-          <section
-            style={cssStyle(
-              `max-width:1280px;margin:0 auto;padding:64px 32px 72px;box-sizing:border-box`,
-            )}
-          >
-            <div
-              style={cssStyle(
-                `font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--mc-muted);padding-bottom:20px;border-bottom:1px solid rgba(14,21,18,.12)`,
-              )}
-            >
-              <a href={sitePath("/")}>{"DOMOV"}</a>
-              {" / RIEŠENIA"}
-            </div>
-            <div
-              style={cssStyle(
-                `display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px 56px;align-items:end;padding-top:48px`,
-              )}
-            >
-              <h1
-                style={cssStyle(
-                  `margin:0;font-size:clamp(52px,7vw,96px);line-height:.92;letter-spacing:-.055em;font-weight:600`,
-                )}
-              >
-                {"Nástroje, ktoré posunú zákazníka "}
-                <span style={cssStyle(`color:var(--mc-brand)`)}>{"k výsledku."}</span>
+          <section className="solutions-intro">
+            <div className="solutions-intro-copy">
+              <nav aria-label="Drobková navigácia">
+                <a href={sitePath("/")}>Domov</a> / Riešenia
+              </nav>
+              <h1>
+                Riešenia <em>pre váš web.</em>
               </h1>
-              <p
-                style={cssStyle(
-                  `margin:0;font-size:18px;line-height:1.5;color:var(--mc-muted);text-wrap:pretty`,
-                )}
-              >
-                {
-                  "Nezačíname technológiou. Najprv určujeme, čo má človek na vašom webe zistiť, vypočítať, vybrať alebo odoslať."
-                }
+              <p>
+                Konfigurátor ukáže produkt. Kalkulačka spočíta cenu. Poradca a chatbot pomôžu
+                zákazníkovi s výberom.
               </p>
             </div>
+            <a className="solutions-intro-photo" href={sitePath("/3d-konfigurator")}>
+              <img
+                src={sitePath("/work/koverta/realizacia-pergola-sibenik.webp")}
+                alt="Biela pergola Koverta nad terasou v Šibeniku"
+              />
+              <span>Pergola Koverta · Pozrieť konfigurátor ↗</span>
+            </a>
           </section>
           <section
             style={cssStyle(

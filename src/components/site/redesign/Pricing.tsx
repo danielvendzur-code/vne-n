@@ -12,10 +12,17 @@ export class Pricing extends Component<{
     return {
       plans: [
         {
+          name: "3D konfigurátor",
+          setup: "podľa rozsahu",
+          monthly: "od 10 € / mes.",
+          copy: "Interaktívny 3D model s rozmermi, farbami, variantmi, doplnkami a produktovou logikou.",
+          href: "/3d-konfigurator",
+        },
+        {
           name: "Chatbot / produktový poradca",
           setup: "od 347 €",
           monthly: "od 10 € / mes.",
-          copy: "Odpovedá na otázky, pomáha s výberom a posunie zákazníka na vhodný produkt alebo ďalší krok.",
+          copy: "Chatbot odpovedá na otázky o vašej ponuke. Produktový poradca podľa potrieb zákazníka odporučí konkrétny produkt.",
           href: "/sluzby",
         },
         {
@@ -31,13 +38,6 @@ export class Pricing extends Component<{
           monthly: "od 10 € / mes.",
           copy: "Krokový výber produktu alebo služby s variantmi, rozmermi, farbami a doplnkami — bez 3D modelu.",
           href: "/sluzby",
-        },
-        {
-          name: "3D konfigurátor",
-          setup: "podľa rozsahu",
-          monthly: "od 10 € / mes.",
-          copy: "Interaktívny 3D model s rozmermi, farbami, variantmi, doplnkami a produktovou logikou.",
-          href: "/3d-konfigurator",
         },
       ].map((p, i) => ({ ...p, num: "0" + (i + 1) })),
       combos: [
@@ -90,7 +90,7 @@ export class Pricing extends Component<{
           <div style={cssStyle(`position:sticky;top:0;z-index:50`)}></div>
           <section
             style={cssStyle(
-              `max-width:1280px;margin:0 auto;padding:64px 32px 48px;box-sizing:border-box`,
+              `max-width:1280px;margin:0 auto;padding:40px 32px 36px;box-sizing:border-box`,
             )}
           >
             <div
@@ -103,7 +103,7 @@ export class Pricing extends Component<{
             </div>
             <div
               style={cssStyle(
-                `display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px 56px;align-items:end;padding-top:48px`,
+                `display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:20px 48px;align-items:end;padding-top:28px`,
               )}
             >
               <h1
@@ -120,90 +120,11 @@ export class Pricing extends Component<{
                   `margin:0;font-size:18px;line-height:1.5;color:var(--mc-muted);text-wrap:pretty`,
                 )}
               >
-                {
-                  "Každý nástroj môže fungovať samostatne. Ak dáva zmysel kombinácia, spojíme ich do jedného riešenia."
-                }
+                {"Vytvorenie nástroja platíte jednorazovo. Technickú prevádzku účtujeme mesačne."}
               </p>
             </div>
           </section>
-          <section
-            style={cssStyle(
-              `max-width:1280px;margin:0 auto;padding:0 32px 88px;box-sizing:border-box;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px`,
-            )}
-          >
-            <div
-              style={cssStyle(
-                `background:var(--mc-paper);border:1px solid rgba(14,21,18,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px`,
-              )}
-            >
-              <div
-                style={cssStyle(
-                  `font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--mc-muted)`,
-                )}
-              >
-                {"01 / CHATBOT · PORADCA"}
-              </div>
-              <div>
-                <span style={cssStyle(`font-size:15px;color:var(--mc-muted)`)}>{"od "}</span>
-                <span
-                  style={cssStyle(
-                    `font-size:56px;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums`,
-                  )}
-                >
-                  {"347 €"}
-                </span>
-              </div>
-              <div style={cssStyle(`font-size:14px;color:var(--mc-muted)`)}>{"vytvorenie"}</div>
-            </div>
-            <div
-              style={cssStyle(
-                `background:var(--mc-paper);border:1px solid rgba(14,21,18,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px`,
-              )}
-            >
-              <div
-                style={cssStyle(
-                  `font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--mc-muted)`,
-                )}
-              >
-                {"02 / KALKULAČKA · KROKOVÝ VÝBER"}
-              </div>
-              <div>
-                <span style={cssStyle(`font-size:15px;color:var(--mc-muted)`)}>{"od "}</span>
-                <span
-                  style={cssStyle(
-                    `font-size:56px;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums`,
-                  )}
-                >
-                  {"447 €"}
-                </span>
-              </div>
-              <div style={cssStyle(`font-size:14px;color:var(--mc-muted)`)}>{"vytvorenie"}</div>
-            </div>
-            <div
-              style={cssStyle(
-                `background:var(--mc-accent);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px`,
-              )}
-            >
-              <div
-                style={cssStyle(
-                  `font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.08em`,
-                )}
-              >
-                {"03 / TECHNICKÁ PREVÁDZKA"}
-              </div>
-              <div>
-                <span style={cssStyle(`font-size:15px`)}>{"od "}</span>
-                <span
-                  style={cssStyle(
-                    `font-size:56px;font-weight:600;letter-spacing:-.05em;font-variant-numeric:tabular-nums`,
-                  )}
-                >
-                  {"10 €"}
-                </span>
-              </div>
-              <div style={cssStyle(`font-size:14px`)}>{"mesačne za prevádzku nástroja"}</div>
-            </div>
-          </section>
+
           <section
             style={cssStyle(
               `background:var(--mc-paper);border-top:1px solid rgba(14,21,18,.12);border-bottom:1px solid rgba(14,21,18,.12)`,
@@ -232,9 +153,7 @@ export class Pricing extends Component<{
                       `margin:16px 0 0;font-size:clamp(36px,4.5vw,56px);line-height:1.04;letter-spacing:-.045em;font-weight:600`,
                     )}
                   >
-                    {"Najprv typ riešenia."}
-                    <br />
-                    {"Potom presný rozsah."}
+                    {"Cena podľa riešenia."}
                   </h2>
                 </div>
                 <p
@@ -330,7 +249,7 @@ export class Pricing extends Component<{
               <Fragment key={index}>
                 <div
                   style={cssStyle(
-                    `background:var(--mc-paper);border:1px solid rgba(14,21,18,.12);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px`,
+                    `background:var(--mc-paper);border-top:3px solid var(--mc-brand);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px`,
                   )}
                 >
                   <div

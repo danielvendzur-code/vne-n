@@ -345,9 +345,7 @@ function ContactPage() {
               <h1>
                 Preberme, čo má váš web <em>robiť ďalej.</em>
               </h1>
-              <p>
-                Napíšte nám pár viet. Ozveme sa do jedného pracovného dňa a navrhneme ďalší krok.
-              </p>
+              <p>Opíšte svoj produkt alebo službu. Ozveme sa do jedného pracovného dňa.</p>
             </header>
             <div className={styles.direct}>
               <p className={styles.label}>Priamy kontakt</p>

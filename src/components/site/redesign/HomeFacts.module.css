@@ -151,3 +151,7 @@
     border-radius: 0 0 16px 0;
   }
 }
+
+.item {border-width:1px 0 0;background:transparent}
+.item:is(a:hover,a:focus-visible) {background:var(--mc-brand)}
+.value strong {color:var(--mc-paper)}

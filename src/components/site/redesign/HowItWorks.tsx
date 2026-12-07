@@ -1,3 +1,4 @@
+import { TimelineRail } from "./TimelineRail";
 import { MessageCircle, SlidersHorizontal, Send } from "lucide-react";
 import s from "./HowItWorks.module.css";
 import { revealJourney } from "./scene-motion";
@@ -34,6 +35,7 @@ export function HowItWorks() {
         </p>
       </header>
       <div className={s.steps} ref={revealJourney}>
+        <TimelineRail journey />
         {steps.map(({ icon: Icon, title, copy, detail }, i) => (
           <article key={title} data-journey-step>
             <div className={s.top}>
