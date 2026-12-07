@@ -20,51 +20,47 @@ export function StudioHero() {
       <div className={s.layout}>
         <div className={s.copy}>
           <h1 id="config-title">
-            Konfigurátory <em>na mieru.</em>
+            Konfigurátory <br />
+            na mieru.
           </h1>
           <p>
-            Nechajte zákazníka vyskladať si váš produkt v 3D. Vám príde dopyt s rozmermi, farbou a
-            vybranými doplnkami.
+            Váš zákazník si vyskladá produkt v 3D. Vám príde dopyt s presnými rozmermi a výbavou.
           </p>
-          <div className={s.actions}>
-            <button type="button" className="mc-btn mc-btn--on-dark" onClick={() => open("demo")}>
-              Vyskúšať konfigurátor <ArrowUpRight size={19} />
-            </button>
-            <a href="#postup">Ako to prebieha ↓</a>
-          </div>
+          <button type="button" className="mc-btn" onClick={() => open("demo")}>
+            Vyskúšať konfigurátor <ArrowUpRight size={19} />
+          </button>
         </div>
-        <figure className={s.figure}>
-          <button
-            type="button"
-            className={s.cover}
-            onClick={() => open("demo")}
-            aria-label="Otvoriť konfigurátor pergoly Koverta"
-          >
-            <img
-              className={s.back}
-              src={sitePath("/work/koverta/konfigurator-carport.webp")}
-              alt=""
-              width="900"
-              height="510"
+        <button
+          type="button"
+          className={s.product}
+          onClick={() => open("demo")}
+          aria-label="Otvoriť konfigurátor pergoly Koverta"
+        >
+          <picture>
+            <source
+              media="(prefers-reduced-motion: no-preference)"
+              srcSet={sitePath("/work/solutions/pergola-studio-motion.webp")}
             />
             <img
-              className={s.front}
-              src={sitePath("/work/koverta/konfigurator-pergola.webp")}
-              alt="Konfigurácia pergoly s bočnou roletou a sedením pod lamelovou strechou"
-              width="900"
-              height="600"
+              src={sitePath("/work/solutions/pergola-studio.webp")}
+              alt="Bioklimatická pergola Koverta s lamelovou strechou a bočnou roletou"
+              width="703"
+              height="485"
               fetchPriority="high"
             />
+          </picture>
+        </button>
+        <div className={s.credits}>
+          <button className={s.play} type="button" onClick={() => open("film")}>
+            <span>
+              <Play size={15} fill="currentColor" />
+            </span>
+            Play reel · 0:12
           </button>
-          <figcaption>
-            <strong>
-              Koverta <span> / 3D konfigurátor</span>
-            </strong>
-            <button className={s.play} type="button" onClick={() => open("film")}>
-              <Play size={14} fill="currentColor" /> Play reel · 0:12
-            </button>
-          </figcaption>
-        </figure>
+          <a href={sitePath("/3d-konfigurator")}>
+            Koverta / Bioklimatická pergola <ArrowUpRight size={15} />
+          </a>
+        </div>
       </div>
       <dialog
         ref={dialog}

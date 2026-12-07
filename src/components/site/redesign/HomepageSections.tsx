@@ -39,7 +39,7 @@ export function HomeFacts() {
               <small>od </small>347 €
             </strong>
           </div>
-          <p>Návrh, obsah, logika a nasadenie.</p>
+          <p>Chatbot odpovedá na otázky. Poradca odporučí produkt.</p>
         </a>
         <a
           className={facts.item}
@@ -50,7 +50,7 @@ export function HomeFacts() {
           style={{ "--reveal-delay": "240ms" } as React.CSSProperties}
         >
           <span className={facts.label}>
-            Kalkulačka alebo konfigurátor
+            Kalkulačka alebo krokový konfigurátor
             <ArrowUpRight size={16} aria-hidden="true" />
           </span>
           <div className={facts.value}>
@@ -58,7 +58,7 @@ export function HomeFacts() {
               <small>od </small>447 €
             </strong>
           </div>
-          <p>Presnú cenu dohodneme podľa rozsahu.</p>
+          <p>3D konfigurátor naceníme podľa rozsahu.</p>
         </a>
         <div
           className={facts.item}
