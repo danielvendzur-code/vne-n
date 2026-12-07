@@ -1,3 +1,4 @@
+import { TimelineRail } from "./TimelineRail";
 import { revealElement } from "./reveal-element";
 import { StudioHero } from "../StudioHero";
 import { HomeFacts, HomeSolutions, InquiryComparison, HomeFAQ } from "./HomepageSections";
@@ -370,6 +371,7 @@ export class Home extends Component<{
                 className="redesign-process-steps"
                 style={cssStyle(`display:flex;flex-direction:column`)}
               >
+                <TimelineRail />
                 {steps.map((s, index) => (
                   <Fragment key={index}>
                     <div

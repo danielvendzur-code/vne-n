@@ -257,3 +257,9 @@
     transition: none;
   }
 }
+
+@media (prefers-reduced-motion:no-preference) {
+  .intro h1 em {display:inline-block;animation:contact-arrive .55s var(--mc-ease)}
+  .formCard {animation:contact-arrive .65s var(--mc-ease)}
+  @keyframes contact-arrive {from{transform:translateY(12px);opacity:.7}to{transform:none;opacity:1}}
+}

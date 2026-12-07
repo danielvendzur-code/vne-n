@@ -300,3 +300,5 @@
     transform:none!important;
   }
 }
+
+.steps::before { content:none; }
